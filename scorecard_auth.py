@@ -3,6 +3,7 @@
 import hashlib
 import hmac
 import os
+from base64 import b64encode
 from pathlib import Path
 
 import streamlit as st
@@ -30,10 +31,22 @@ def require_login() -> None:
     if "_signed_in" in st.session_state:
         _sign_out()
 
-    _, center, _ = st.columns([1, 2, 1])
-    with center:
-        st.image(str(Path(__file__).with_name("LOGO.png")), width=165)
-        st.title("Sign in to Brand Scorecard")
+    assets = Path(__file__).with_name("assets")
+    st.html(assets / "login.css.html")
+    with st.container(key="login_shell"):
+        brand, credentials = st.columns([1, 1], gap="small")
+        with brand:
+            atlas = b64encode((assets / "login-atlas.png").read_bytes()).decode("ascii")
+            st.html(
+                '<div class="login-cover">'
+                '<div class="login-cover-copy"><h1>Brand<br>Scorecard</h1>'
+                '<p>Evaluate brands and compare their strategic fit.</p></div>'
+                f'<img class="login-atlas" alt="" src="data:image/png;base64,{atlas}">'
+                '</div>'
+            )
+    with credentials:
+        st.image(str(Path(__file__).with_name("LOGO.png")), width=184)
+        st.html('<div class="login-intro"><h2>Sign in</h2><p>Use your team credentials to continue.</p></div>')
         try:
             algorithm, rounds, salt_hex, digest_hex = verifier.split("$")
             salt, expected = bytes.fromhex(salt_hex), bytes.fromhex(digest_hex)
@@ -44,15 +57,21 @@ def require_login() -> None:
             st.error("Sign-in is unavailable. Contact the workspace administrator.")
             st.stop()
 
-        with st.form("scorecard_login", clear_on_submit=True):
-            entered_name = st.text_input("Username", autocomplete="username", max_chars=128)
-            password = st.text_input("Password", type="password", autocomplete="current-password", max_chars=512)
-            submitted = st.form_submit_button("Sign in", type="primary", use_container_width=True)
-        if submitted:
-            matches = hmac.compare_digest(hash_password(password, salt), expected)
-            if matches and entered_name.strip() == username:
+        def submit_login() -> None:
+            matches = hmac.compare_digest(hash_password(st.session_state.login_password, salt), expected)
+            if matches and st.session_state.login_username.strip() == username:
                 st.session_state["_signed_in"] = marker
-                st.rerun()
+            else:
+                st.session_state["_login_error"] = True
+            del st.session_state["login_password"]
+
+        with st.form("scorecard_login", clear_on_submit=True, border=False):
+            st.text_input("Username", key="login_username", placeholder="Enter your username",
+                          autocomplete="username", max_chars=128)
+            st.text_input("Password", key="login_password", type="password", placeholder="Enter your password",
+                          autocomplete="current-password", max_chars=512)
+            st.form_submit_button("Sign in", type="primary", use_container_width=True, on_click=submit_login)
+        if st.session_state.pop("_login_error", False):
             st.error("Incorrect username or password.")
     st.stop()
 

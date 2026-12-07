@@ -1,0 +1,105 @@
+<style>
+/* Applied only while the login screen is mounted. */
+.stApp:has(.st-key-login_shell) {
+  background: radial-gradient(ellipse at 18% 20%, #e3eceb, transparent 56%),
+    radial-gradient(ellipse at 88% 82%, #e2e9f1, transparent 54%), #f5f7f8;
+}
+.stApp:has(.st-key-login_shell) :is([data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"],
+  [data-testid="stExpandSidebarButton"], [data-testid="collapsedControl"]) { display: none; }
+.block-container:has(.st-key-login_shell) {
+  box-sizing: border-box;
+  max-width: 1080px;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 2rem;
+}
+.st-key-login_shell {
+  background: #fff;
+  border: 1px solid #dce4e7;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 72px -36px rgb(21 48 62 / 38%);
+}
+.st-key-login_shell [data-testid="stHorizontalBlock"] { gap: 0; align-items: stretch; }
+.st-key-login_shell [data-testid="stColumn"] { min-width: 0; flex: 1 1 0; }
+.st-key-login_shell [data-testid="stColumn"]:first-child { background: #102e40; }
+.login-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 532px;
+  background: radial-gradient(ellipse at 65% 85%, #165959, transparent 68%),
+    linear-gradient(130deg, #11273b, #10374a);
+}
+.login-cover-copy { padding: 3.25rem 3.2rem 0; position: relative; z-index: 1; }
+.login-cover h1 {
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  font: 630 clamp(3.25rem,5.1vw,4.5rem)/.99 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.066em;
+}
+.login-cover p {
+  color: #d1e4e7;
+  max-width: 260px;
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 1.05rem 0 0;
+}
+.login-atlas {
+  display: block;
+  position: absolute;
+  width: 111%;
+  max-width: none;
+  left: 8%;
+  top: 47%;
+  mask-image: linear-gradient(180deg, transparent, black 16%);
+}
+.st-key-login_shell [data-testid="stColumn"]:last-child {
+  padding: 2.7rem clamp(1.8rem, 3.6vw, 3.65rem);
+  align-content: center;
+}
+.st-key-login_shell [data-testid="stImage"] { margin-left: -8px; }
+.login-intro h2 {
+  color: #142b40;
+  font-size: clamp(2rem, 3vw, 2.55rem);
+  letter-spacing: -.05em;
+  padding: 0;
+  margin: .7rem 0 .25rem;
+  line-height: 1.18;
+}
+.login-intro p { color: #536778; font-size: .96rem; margin: 0 0 .5rem; }
+.st-key-login_shell [data-testid="stForm"] { background: transparent; padding: 0; border: 0; box-shadow: none; }
+.st-key-login_shell [data-testid="stTextInput"] label p {
+  font-size: .88rem; color: #263c50; font-weight: 650;
+}
+.st-key-login_shell [data-baseweb="input"] {
+  background: #fff; border: 1px solid #bfccd4; border-radius: 9px; overflow: hidden;
+}
+.st-key-login_shell [data-baseweb="input"]:focus-within { border-color: #146659; box-shadow: 0 0 0 3px #d9eee8; }
+.st-key-login_shell [data-testid="stTextInput"] input {
+  color: #172d40; min-height: 46px; background: #fff; border-radius: 0; box-shadow: none;
+}
+.st-key-login_shell [data-testid="stTextInput"] input::placeholder { color: #697b89; }
+.st-key-login_shell [data-testid="stFormSubmitButton"] button {
+  background: #165a50; color: white; border: 0; border-radius: 9px; min-height: 47px; margin-top: .3rem;
+}
+.st-key-login_shell [data-testid="stFormSubmitButton"] button p { color: #fff; font-weight: 650; }
+.st-key-login_shell [data-testid="stFormSubmitButton"] button:hover { background: #104a42; }
+.st-key-login_shell button:focus-visible { outline: 3px solid #3d8276; outline-offset: 3px; }
+@media (max-width: 740px) {
+  .block-container:has(.st-key-login_shell) { max-width: 510px; padding: 3.35rem 1rem 2rem; }
+  .st-key-login_shell { border-radius: 17px; }
+  .st-key-login_shell [data-testid="stHorizontalBlock"] { flex-direction: column; }
+  .st-key-login_shell [data-testid="stColumn"] { width: 100%; flex: 1 1 auto; }
+  .login-cover { min-height: 128px; }
+  .login-cover-copy { padding: 1.6rem; }
+  .login-cover h1 { font-size: 2.3rem; }
+  .login-cover p { display: none; }
+  .login-atlas { width: 61%; left: 48%; top: -6%; mask-image: linear-gradient(90deg, transparent, black 25%); }
+  .st-key-login_shell [data-testid="stColumn"]:last-child { padding: 1.5rem; }
+  .login-intro h2 { margin-top: 0; }
+}
+</style>
