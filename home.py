@@ -16,6 +16,7 @@ from brand_scorecard import (
     init_state,
 )
 from database import database_backend
+from scorecard_auth import require_login
 
 
 def section_heading(eyebrow: str, title: str, description: str = "") -> None:
@@ -36,6 +37,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 apply_theme()
+require_login()
 st.logo(str(LOGO_PATH), icon_image=str(LOGO_MARK_PATH))
 init_state()
 

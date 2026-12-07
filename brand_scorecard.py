@@ -19,6 +19,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+from scorecard_auth import require_login
 
 from database import (
     database_info,
@@ -1954,6 +1955,7 @@ def run_app() -> None:
         initial_sidebar_state="expanded",
     )
     apply_theme()
+    require_login()
     init_state()
     navigation = render_sidebar()
     pages = {

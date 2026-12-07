@@ -4,6 +4,15 @@ A Streamlit decision workspace that turns the shared **BRAND ANALYSIS** mind map
 
 ## Run locally
 
+Set up the team login before starting Streamlit. Run `python scorecard_auth.py` to choose a password and generate its salted hash. Add these two **top-level** entries to `.streamlit/secrets.toml`, above any TOML sections. Use the complete hash line printed by the command.
+
+```toml
+SCORECARD_USERNAME = "advent"
+SCORECARD_PASSWORD_HASH = "<paste the generated hash here>"
+```
+
+For the deployed app, add the same two entries in Streamlit Community Cloud under **App settings → Secrets**, alongside the existing `DATABASE_URL`. Restart the local app after changing secrets. Home and Scorecard both require sign-in. The team can use **Sign out** in the sidebar to clear the current session. To rotate the password, generate a new hash and update both configurations.
+
 ```powershell
 python -m pip install -r requirements.txt
 python -m streamlit run home.py
